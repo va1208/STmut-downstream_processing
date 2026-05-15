@@ -9,38 +9,9 @@ Downstream R scripts for processing output from **STmut** and **STmut-hires** to
 This repository contains 10 R scripts that form a post-processing pipeline after running either:
 
 - [STmut](https://github.com/limin321/stmut) — for standard 10x Visium data
-- [STmut-hires](https://github.com/limin321/stmut-hires) — for Visium HD (high-resolution / binned) data
+- [STmut-hires](https://github.com/limin321/stmut-hires) — for Visium HD/Atera (high-resolution / binned) data
 
 Scripts are paired: a base version for standard Visium and a `_hires` version for Visium HD, with the key difference being that hires scripts read Parquet format files and use `main_barcode` / `merged_barcodes` column names instead of `spot` / `barcodes`.
-
-The overall workflow proceeds in four stages:
-
-```
-STmut / STmut-hires output
-        │
-        ▼
-[1] Categorise bins (tumor / normal / unclear)
-    cassSumm_cat_ROC.R  |  cassSumm_cat_ROC_hires.R
-        │
-        ▼
-[2] Reorder CDT heatmap & produce clone-level projections
-    reorder_cdt_file.R  |  reorder_cdt_file_hires.R
-        │
-        ▼
-[3] Cluster UMAP visualisation
-    cluster_tumor_umap.R
-        │
-        ▼
-[4] Arm-level CNV averages per clone / per sample
-    ST_RNA_median_armlevel_clones_v2.R
-    ST_RNA_median_armlevel_clones_hires_simplfied_v2.R
-    ST_RNA_median_armlevel_clones_aggregate_samples_v2.R
-        │
-        ▼
-[5] DNA–RNA combined panel template
-    panelA_rna_dna_combined_template.R
-    panelA_rna_dna_combined_template_hires.R
-```
 
 ---
 
